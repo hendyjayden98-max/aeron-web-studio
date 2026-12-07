@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aeron Web Studio creates modern, mobile-friendly websites for small businesses.">
+  <meta name="theme-color" content="#090d16">
+  <title>Aeron Web Studio | Websites that move business forward</title>
+  <style>
+    :root {
+      --bg:#090d16; --panel:#111827; --panel2:#151f30; --text:#f5f7fb;
+      --muted:#a5afc0; --line:rgba(255,255,255,.11); --blue:#65a8ff;
+      --cyan:#7be4e0; --max:1160px; --radius:22px;
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth; scroll-padding-top:90px}
+    body {margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:radial-gradient(ellipse at 80% 0%,rgba(44,103,175,.17),transparent 34%),var(--bg);
+      color:var(--text); line-height:1.6}
+    a {color:inherit; text-decoration:none}
+    button,input,textarea,select {font:inherit}
+    .wrap {width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline {height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+    header {position:sticky;top:0;z-index:20;background:rgba(9,13,22,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav {height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand {display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em;font-size:15px}
+    .brand-mark {width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#06101b;font-weight:950;font-size:18px}
+    .links {display:flex;align-items:center;gap:27px;color:#c4ccda;font-size:13px;font-weight:650}
+    .links a:hover,.links a.active {color:white}
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;border:1px solid transparent;
+      background:linear-gradient(110deg,var(--blue),var(--cyan));color:#07111d;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
+    .btn:hover {transform:translateY(-2px);filter:brightness(1.06)}
+    .btn.secondary {background:transparent;color:var(--text);border-color:var(--line)}
+    .btn.small {padding:10px 14px;font-size:13px}
+    .menu-btn {display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:20px}
+    .hero {padding:92px 0 76px;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+    .eyebrow {display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    .dot {width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+    h1 {font-size:clamp(42px,6.3vw,76px);line-height:1.02;letter-spacing:-.055em;margin:20px 0}
+    .gradient {background:linear-gradient(100deg,#fff 15%,#8dc6ff 60%,#8ce8dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead {max-width:590px;color:var(--muted);font-size:17px}
+    .hero-actions {display:flex;flex-wrap:wrap;gap:12px;margin:29px 0 30px}
+    .trust {display:flex;gap:23px;flex-wrap:wrap;color:#b5bfd0;font-size:12px}
+    .trust span:before {content:"✓";color:var(--cyan);font-weight:900;margin-right:7px}
+    .visual {position:relative;min-height:430px;display:grid;place-items:center}
+    .orb {position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(140deg,rgba(89,160,255,.26),rgba(123,228,224,.08));filter:blur(5px)}
+    .browser {position:relative;width:100%;max-width:490px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:#0d1421;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.5);transform:rotate(2deg)}
+    .browser-top {height:39px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px;color:#718096;font-size:10px}
+    .browser-top i {width:7px;height:7px;border-radius:50%;background:#4d5c70}
+    .browser-top span {margin-left:9px}
+    .mock-site {padding:24px}
+    .mock-nav {display:flex;justify-content:space-between;font-size:9px;color:#b8c7d9;letter-spacing:.12em}
+    .mock-title {font-size:30px;font-weight:900;line-height:1.05;margin:40px 0 12px;letter-spacing:-.04em}
+    .mock-copy {font-size:10px;color:#91a1b6;max-width:220px}
+    .mock-cta {display:inline-block;background:#8acbff;color:#07111d;padding:9px 13px;border-radius:6px;font-size:9px;font-weight:900;margin-top:16px}
+    .mock-image {height:135px;border-radius:10px;margin-top:23px;background:linear-gradient(130deg,rgba(8,15,26,.05),rgba(7,14,23,.3)),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80') center/cover}
+    .stats {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center}
+    .stat strong {display:block;font-size:19px}.stat span {font-size:11px;color:var(--muted)}
+    section {padding:88px 0}
+    .section-head {max-width:650px;margin-bottom:35px}
+    .kicker {color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+    h2 {font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}
+    .sub {color:var(--muted);margin:0;font-size:15px}
+    .grid {display:grid;gap:17px}
+    .services {grid-template-columns:repeat(3,1fr)}
+    .card {background:linear-gradient(145deg,rgba(21,31,48,.95),rgba(14,21,33,.95));border:1px solid var(--line);border-radius:var(--radius);padding:25px}
+    .icon {width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:rgba(101,168,255,.13);color:var(--cyan);font-size:21px;margin-bottom:19px}
+    h3 {margin:0 0 9px;font-size:18px}
+    .card p {margin:0;color:var(--muted);font-size:13px}
+    .portfolio {grid-template-columns:repeat(3,1fr)}
+    .project {overflow:hidden;padding:0}
+    .project-art {height:175px;display:flex;align-items:flex-end;padding:17px;background-size:cover;background-position:center;position:relative}
+    .project-art:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,9,16,.82),transparent 75%)}
+    .project-art span {position:relative;z-index:1;font-size:11px;letter-spacing:.14em;font-weight:800}
+    .project-body {padding:20px}
+    .project-body p {margin:0 0 12px}
+    .tag {display:inline-block;padding:5px 8px;border:1px solid var(--line);border-radius:50px;color:#c1ccdb;font-size:10px;margin:3px 4px 0 0}
+    .notice {margin-top:16px;color:#9caabd;font-size:11px}
+    .pricing {grid-template-columns:repeat(3,1fr);align-items:stretch}
+    .price-card {position:relative}
+    .price-card.featured {border-color:rgba(123,228,224,.55);box-shadow:0 0 0 1px rgba(123,228,224,.12),0 20px 60px rgba(0,0,0,.2)}
+    .popular {position:absolute;right:18px;top:18px;background:rgba(123,228,224,.13);color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.1em;padding:6px 9px;border-radius:50px}
+    .price {font-size:35px;font-weight:900;letter-spacing:-.05em;margin:13px 0 2px}
+    .price small {font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+    ul.clean {padding:0;list-style:none;margin:20px 0 24px;color:#c3ccda;font-size:13px}
+    ul.clean li {padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    ul.clean li:before {content:"✓";color:var(--cyan);margin-right:9px;font-weight:900}
+    .process {grid-template-columns:repeat(4,1fr)}
+    .step-no {font-size:12px;color:var(--cyan);font-weight:900;letter-spacing:.12em;margin-bottom:18px}
+    .faq-list {max-width:820px}
+    .faq {border-bottom:1px solid var(--line)}
+    .faq button {width:100%;background:none;border:0;color:white;text-align:left;padding:20px 0;display:flex;justify-content:space-between;gap:20px;cursor:pointer;font-weight:750}
+    .faq button span:last-child {color:var(--cyan);font-size:20px}
+    .faq-answer {display:none;color:var(--muted);font-size:14px;padding:0 35px 18px 0}
+    .faq.open .faq-answer {display:block}
+    .contact-grid {display:grid;grid-template-columns:.85fr 1.15fr;gap:35px}
+    .contact-info {display:grid;gap:13px;margin-top:25px}
+    .contact-item {display:flex;gap:12px;align-items:center;color:#cbd4e2;font-size:13px}
+    .contact-item b {width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(101,168,255,.12);color:var(--cyan)}
+    form {display:grid;gap:13px}
+    label {font-size:12px;color:#c5cedb;font-weight:700}
+    input,textarea,select {width:100%;margin-top:6px;background:#0a111d;border:1px solid var(--line);border-radius:10px;padding:13px;color:white;outline:none}
+    input:focus,textarea:focus,select:focus {border-color:var(--blue);box-shadow:0 0 0 3px rgba(101,168,255,.1)}
+    textarea {min-height:115px;resize:vertical}
+    .form-note {color:#8f9caf;font-size:11px;margin:0}
+    .form-status {font-size:13px;color:var(--cyan);min-height:20px}
+    footer {border-top:1px solid var(--line);padding:28px 0;color:#98a5b8;font-size:12px}
+    .footer-inner {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-links {display:flex;gap:18px;flex-wrap:wrap}
+    .footer-links a:hover {color:white}
+    .backtop {position:fixed;right:20px;bottom:20px;width:43px;height:43px;border-radius:13px;background:#8acbff;color:#07111d;display:none;place-items:center;font-weight:900;z-index:10;box-shadow:0 8px 25px #0007}
+    .backtop.show {display:grid}
+    @media(max-width:850px) {
+      .hero {grid-template-columns:1fr;gap:15px;padding-top:65px}
+      .visual {min-height:350px}
+      .services,.portfolio,.pricing {grid-template-columns:repeat(2,1fr)}
+      .process {grid-template-columns:repeat(2,1fr)}
+      .contact-grid {grid-template-columns:1fr}
+    }
+    @media(max-width:620px) {
+      .wrap {width:min(100% - 30px,var(--max))}
+      .nav {height:66px}
+      .menu-btn {display:block}
+      .links {display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px 22px;background:#0b111d;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      .links.open {display:flex}
+      .links a {padding:12px 4px}
+      .nav-cta {display:none}
+      .hero {padding:57px 0 45px}
+      .lead {font-size:15px}
+      .visual {min-height:300px}
+      .mock-site {padding:18px}.mock-title {font-size:25px;margin-top:28px}
+      .mock-image {height:105px}
+      .stats {grid-template-columns:1fr;gap:12px}
+      section {padding:65px 0}
+      .services,.portfolio,.pricing,.process {grid-template-columns:1fr}
+      .card {padding:22px}
+      .project-art {height:190px}
+    }
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Aeron Web Studio home"><span class="brand-mark">A</span><span>AERON <span style="color:var(--cyan)">WEB STUDIO</span></span></a>
+    <nav class="links" id="navLinks" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">Our work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small nav-cta" href="#contact">Start a project ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Independent website design studio</div>
+      <h1>Make your business look <span class="gradient">exceptional.</span></h1>
+      <p class="lead">Modern, mobile-friendly websites that help small businesses look professional, explain what they offer and make it easier for customers to get in touch.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Let's build your website <span>↗</span></a>
+        <a class="btn secondary" href="#work">Explore sample work</a>
+      </div>
+      <div class="trust"><span>Designed for mobile</span><span>Clear pricing</span><span>Personal service</span></div>
+    </div>
+    <div class="visual" aria-label="Website design preview">
+      <div class="orb"></div>
+      <div class="browser">
+        <div class="browser-top"><i></i><i></i><i></i><span>yourbusiness.co.za</span></div>
+        <div class="mock-site">
+          <div class="mock-nav"><b>YOUR BRAND</b><span>HOME　 ABOUT　 SERVICES　 CONTACT</span></div>
+          <div class="mock-title">A better first<br>impression starts here.</div>
+          <div class="mock-copy">A clean, confident online home for your business.</div>
+          <span class="mock-cta">DISCOVER MORE ↗</span>
+          <div class="mock-image"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats">
+    <div class="stat"><strong>Mobile-first</strong><span>Looks great on phones and desktops</span></div>
+    <div class="stat"><strong>Made for your brand</strong><span>Design shaped around your business</span></div>
+    <div class="stat"><strong>Simple communication</strong><span>Clear steps from start to launch</span></div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">What we do</div><h2>Everything your website needs to make a strong first impression.</h2><p class="sub">Straightforward website design for small businesses that want a better online presence.</p></div>
+      <div class="grid services">
+        <article class="card"><div class="icon">✦</div><h3>Business websites</h3><p>Professional pages that introduce your business, explain your services and help customers take the next step.</p></article>
+        <article class="card"><div class="icon">▣</div><h3>Mobile-friendly design</h3><p>A responsive layout designed to be easy to read and use on phones, tablets and computers.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Contact integration</h3><p>Clear contact details and convenient links so visitors can ask questions or request a quote.</p></article>
+        <article class="card"><div class="icon">◎</div><h3>Landing pages</h3><p>Focused one-page websites for a service, promotion, new business or special offer.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>Website refreshes</h3><p>Give an existing website a cleaner layout, clearer information and a more consistent look.</p></article>
+        <article class="card"><div class="icon">♡</div><h3>Personal support</h3><p>Friendly communication, a review before launch and help understanding how to update your content.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="background:rgba(255,255,255,.018);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Portfolio • Independent concepts</div><h2>Thoughtful design for real-world business needs.</h2><p class="sub">These are original, self-initiated sample projects created for the AERON WEB STUDIO portfolio. They demonstrate design direction and page structure; they are not commissioned client work.</p></div>
+      <div class="grid portfolio">
+        <article class="card project">
+          <div class="project-art" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80')"><span>AUTOMOTIVE • CONCEPT PROJECT</span></div>
+          <div class="project-body">
+            <h3>Apex Auto Detail</h3>
+            <p><b>Brief:</b> Give an independent car-detailing service a premium online presence.</p>
+            <p><b>Design approach:</b> Dark automotive styling, clear service categories, package comparisons and prominent enquiry actions.</p>
+            <span class="tag">Service overview</span><span class="tag">Packages</span><span class="tag">Enquiry flow</span>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="project-art" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80')"><span>HOSPITALITY • CONCEPT PROJECT</span></div>
+          <div class="project-body">
+            <h3>Northside Coffee</h3>
+            <p><b>Brief:</b> Help a neighbourhood café present its atmosphere and key information online.</p>
+            <p><b>Design approach:</b> Warm photography, an easy-to-scan menu preview, location details and clear opening-hours placement.</p>
+            <span class="tag">Menu preview</span><span class="tag">Location</span><span class="tag">Opening hours</span>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="project-art" style="background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80')"><span>WELLNESS • CONCEPT PROJECT</span></div>
+          <div class="project-body">
+            <h3>Studio Form</h3>
+            <p><b>Brief:</b> Create a calm, modern first impression for a personal-care and wellness studio.</p>
+            <p><b>Design approach:</b> Spacious layouts, simple service descriptions, a consistent visual style and a clear booking enquiry route.</p>
+            <span class="tag">About</span><span class="tag">Services</span><span class="tag">Booking enquiry</span>
+          </div>
+        </article>
+      </div>
+      <p class="notice">These concept projects are portfolio exercises, not evidence of completed client engagements or business results. Images are illustrative stock photography from Unsplash. Real client work will be added only with permission.</p>
+    </div>
+  </section>
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Straightforward packages</div><h2>Choose a starting point.</h2><p class="sub">These are introductory prices for clearly scoped projects. Final pricing depends on the pages, features and content required.</p></div>
+      <div class="grid pricing">
+        <article class="card price-card"><h3>Starter</h3><p>For a simple online introduction.</p><div class="price">R750 <small>/ once-off</small></div><ul class="clean"><li>One-page website</li><li>Business introduction</li><li>Services and contact details</li><li>Mobile-friendly layout</li><li>One revision round</li></ul><a class="btn secondary" href="#contact" data-package="Starter">Ask about Starter</a></article>
+        <article class="card price-card featured"><span class="popular">POPULAR</span><h3>Business</h3><p>For businesses needing more detail.</p><div class="price">R1,500 <small>/ once-off</small></div><ul class="clean"><li>Up to four pages</li><li>About and services sections</li><li>Contact / enquiry section</li><li>Mobile-friendly layout</li><li>Two revision rounds</li></ul><a class="btn" href="#contact" data-package="Business">Ask about Business</a></article>
+        <article class="card price-card"><h3>Professional</h3><p>For a more complete web presence.</p><div class="price">R2,500 <small>/ once-off</small></div><ul class="clean"><li>Up to six pages</li><li>Custom visual direction</li><li>Gallery or portfolio section</li><li>Contact / enquiry integration</li><li>Two revision rounds</li></ul><a class="btn secondary" href="#contact" data-package="Professional">Ask about Professional</a></article>
+      </div>
+      <p class="notice">Prices are introductory estimates, not a binding quote. Domain names, paid hosting, premium tools, ongoing maintenance, online payments and third-party services are not included unless agreed in writing. No search ranking or sales results are guaranteed.</p>
+    </div>
+  </section>
+
+  <section id="process" style="background:rgba(255,255,255,.018);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">How it works</div><h2>A clear process, from first message to launch.</h2><p class="sub">You'll know what happens next at every stage.</p></div>
+      <div class="grid process">
+        <article class="card"><div class="step-no">01 / DISCOVER</div><h3>Tell us about your business</h3><p>We discuss your goals, customers, pages and the information you want on the website.</p></article>
+        <article class="card"><div class="step-no">02 / PLAN</div><h3>Agree on the scope</h3><p>You receive a clear outline of the work, price, timing and what you need to provide.</p></article>
+        <article class="card"><div class="step-no">03 / DESIGN</div><h3>Review the website</h3><p>A first version is prepared for you to review. We make the agreed revisions.</p></article>
+        <article class="card"><div class="step-no">04 / LAUNCH</div><h3>Publish when approved</h3><p>Once everything is approved and the agreed payment is complete, we prepare the launch.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Good to know</div><h2>Frequently asked questions.</h2><p class="sub">A few useful details before starting a project.</p></div>
+      <div class="faq-list">
+        <div class="faq"><button type="button" aria-expanded="false"><span>How long does a website take?</span><span>＋</span></button><div class="faq-answer">Timing depends on the size of the project and how quickly the required text, images and feedback are provided. A small project may take several days; larger projects can take longer. A delivery date will be agreed before work starts.</div></div>
+        <div class="faq"><button type="button" aria-expanded="false"><span>Do I need to provide photos and text?</span><span>＋</span></button><div class="faq-answer">You should provide accurate business information, approved photos, prices and contact details. Help with writing or sourcing suitable images can be discussed before the project begins.</div></div>
+        <div class="faq"><button type="button" aria-expanded="false"><span>Can my website work on mobile phones?</span><span>＋</span></button><div class="faq-answer">Yes. The design is planned to adapt to common phone, tablet and desktop screen sizes. It should still be checked on the devices and browsers your customers use.</div></div>
+        <div class="faq"><button type="button" aria-expanded="false"><span>Is a domain name included?</span><span>＋</span></button><div class="faq-answer">No. A domain name and any paid hosting or platform subscription are separate costs. These should be discussed and approved before anything is purchased.</div></div>
+        <div class="faq"><button type="button" aria-expanded="false"><span>Can you guarantee more customers or a top Google ranking?</span><span>＋</span></button><div class="faq-answer">No. A website can make information easier to find and present a business professionally, but customer numbers and search rankings depend on many factors and cannot be guaranteed.</div></div>
+        <div class="faq"><button type="button" aria-expanded="false"><span>How do I get started?</span><span>＋</span></button><div class="faq-answer">Send an enquiry using the form below. Include your business type, what you need and the best way to contact you. We'll use that information to discuss whether the project is a good fit.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:linear-gradient(180deg,rgba(101,168,255,.07),transparent)">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="kicker">Let's talk</div><h2>Have a project in mind?</h2>
+        <p class="sub">Tell us a little about your business and the website you need. We'll get back to you to discuss the next step.</p>
+        <div class="contact-info">
+          <div class="contact-item"><b>✉</b><span id="emailDisplay">Replace with your business email</span></div>
+          <div class="contact-item"><b>◉</b><span>South Africa • Working with small businesses</span></div>
+          <div class="contact-item"><b>↗</b><span>Website design • Landing pages • Refreshes</span></div>
+        </div>
+        <p class="notice">Please replace the sample contact details in the website settings before publishing.</p>
+      </div>
+      <div class="card">
+        <form id="contactForm">
+          <label>Your name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label>Business name<input name="business" required placeholder="Your business"></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>What do you need?
+            <select name="package" id="packageSelect" required>
+              <option value="">Choose a service</option><option>Starter website</option><option>Business website</option><option>Professional website</option><option>Website refresh</option><option>Something else</option>
+            </select>
+          </label>
+          <label>Tell us about your project<textarea name="message" required placeholder="What does your business do, and what would you like your website to include?"></textarea></label>
+          <button class="btn" type="submit">Prepare enquiry ↗</button>
+          <p class="form-note">This form opens your email app with your enquiry prepared. It does not send anything automatically.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© <span id="year"></span> AERON WEB STUDIO. All rights reserved.</div>
+    <div class="footer-links"><a href="#home">Back to top ↑</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div>Modern websites. Built for business.</div>
+  </div>
+</footer>
+<a class="backtop" id="backtop" href="#home" aria-label="Back to top">↑</a>
+
+<script>
+  // EDIT THESE TWO VALUES BEFORE PUBLISHING.
+  // Use an email address you are allowed to use for business enquiries.
+  const BUSINESS_EMAIL = "hendyjaden98@gmail.com";
+  // International format, digits only, e.g. South Africa: 27XXXXXXXXX. Leave blank to hide WhatsApp.
+  const WHATSAPP_NUMBER = "";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.textContent="☰";
+  }));
+  document.querySelectorAll(".faq button").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq");
+      const open = item.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
+      button.querySelector("span:last-child").textContent = open ? "−" : "＋";
+    });
+  });
+  document.querySelectorAll("[data-package]").forEach(link => {
+    link.addEventListener("click", () => {
+      const select = document.getElementById("packageSelect");
+      const val = link.dataset.package;
+      select.value = val + " website";
+    });
+  });
+  document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const subject = encodeURIComponent("Website enquiry: " + data.get("business"));
+    const body = encodeURIComponent(
+      "Name: " + data.get("name") + "\n" +
+      "Business: " + data.get("business") + "\n" +
+      "Reply email: " + data.get("email") + "\n" +
+      "Service: " + data.get("package") + "\n\n" +
+      "Project details:\n" + data.get("message")
+    );
+    const status = document.getElementById("formStatus");
+    if (BUSINESS_EMAIL === "YOUR_EMAIL@example.com") {
+      status.textContent = "Demo setup: replace YOUR_EMAIL@example.com in the script before publishing so enquiries go to you.";
+      return;
+    }
+    status.textContent = "Your email app should open with the enquiry prepared. Please press Send in your email app.";
+    window.location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
+  });
+  const backtop = document.getElementById("backtop");
+  window.addEventListener("scroll", () => backtop.classList.toggle("show", window.scrollY > 450));
+  if (BUSINESS_EMAIL !== "YOUR_EMAIL@example.com") {
+    document.getElementById("emailDisplay").textContent = BUSINESS_EMAIL;
+  }
+</script>
+</body>
+</html>
