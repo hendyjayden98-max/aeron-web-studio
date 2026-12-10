@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == uid;
+    }
+
+    function hasActiveEntitlement(uid) {
+      let subscriptionPath =
+        /databases/$(database)/documents/customers/$(uid)/subscriptions/current;
+      return exists(subscriptionPath)
+        && get(subscriptionPath).data.status == 'active'
+        && get(subscriptionPath).data.verificationSource == 'paystack_verified'
+        && get(subscriptionPath).data.expiresAt is timestamp
+        && get(subscriptionPath).data.expiresAt > request.time;
+    }
+
+    function validNewPlanSelection() {
+      return request.resource.data.keys().hasOnly(['selectedPlan'])
+        && request.resource.data.keys().hasAll(['selectedPlan'])
+        && request.resource.data.selectedPlan in ['monthly', 'yearly'];
+    }
+
+    match /customers/{uid} {
+      match /invoices/{recordId} {
+        allow read, write: if owns(uid) && hasActiveEntitlement(uid);
+      }
+
+      match /clients/{recordId} {
+        allow read, write: if owns(uid) && hasActiveEntitlement(uid);
+      }
+
+      match /payments/{recordId} {
+        allow read, write: if owns(uid) && hasActiveEntitlement(uid);
+      }
+
+      match /expenses/{recordId} {
+        allow read, write: if owns(uid) && hasActiveEntitlement(uid);
+      }
+
+      match /settings/preferences {
+        allow read, write: if owns(uid) && hasActiveEntitlement(uid);
+      }
+
+      match /settings/businessProfile {
+        allow read, write: if owns(uid) && hasActiveEntitlement(uid);
+      }
+
+      match /subscriptions/current {
+        allow read: if owns(uid);
+        allow create: if owns(uid) && validNewPlanSelection();
+        allow update: if owns(uid)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['selectedPlan'])
+          && request.resource.data.selectedPlan in ['monthly', 'yearly'];
+        allow delete: if false;
+      }
+
+      match /metadata/localStorageImportV1 {
+        allow read: if owns(uid) && hasActiveEntitlement(uid);
+        allow create: if owns(uid)
+          && hasActiveEntitlement(uid)
+          && request.resource.data.keys().hasOnly(['version', 'completedAt'])
+          && request.resource.data.version == 1
+          && request.resource.data.completedAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /billingPayments/{paymentId} {
+        allow read, write: if false;
+      }
+
+      match /paymentAttempts/{reference} {
+        allow read, write: if false;
+      }
+
+      match /billingPrivate/{documentId} {
+        allow read, write: if false;
+      }
+
+      match /aiControls/{documentId} {
+        allow read, write: if false;
+      }
+    }
+  }
+}

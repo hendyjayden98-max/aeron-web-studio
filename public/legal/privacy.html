@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Working draft of the PayChase Privacy Policy for South African customers.">
+    <title>Privacy Policy | PayChase</title>
+    <link rel="stylesheet" href="/legal/legal.css">
+    <script src="/legal/policy-fields.js" defer></script>
+  </head>
+  <body>
+    <header class="policy-header">
+      <a class="brand" href="/">PayChase</a>
+      <p class="policy-kicker">PRIVACY NOTICE · SOUTH AFRICA</p>
+      <h1>Privacy Policy</h1>
+      <p class="policy-meta">Effective date: <span data-policy-field="privacyEffectiveDate" data-policy-label="Privacy Policy effective date">[OWNER INPUT REQUIRED: Privacy Policy effective date]</span></p>
+    </header>
+
+    <main class="policy-main">
+      <aside class="draft-banner" aria-label="Draft notice">
+        <strong>WORKING DRAFT — NOT APPROVED FOR PUBLICATION.</strong>
+        This notice reflects code reviewed in the local project, not verified
+        production settings, contracts or actual data-retention practice. The
+        responsible party and a qualified South African privacy/legal
+        professional must verify it before publication.
+        The date shown is approved for intended publication only; it is not
+        effective until final website review and publication approval.
+        <p id="policy-config-status" role="status" aria-live="polite">
+          Loading owner-supplied policy details…
+        </p>
+      </aside>
+
+      <section class="policy-card">
+        <h2>Responsible party and Information Officer</h2>
+        <dl class="policy-details">
+          <dt>Responsible party</dt>
+          <dd><span data-policy-field="supplierLegalName" data-policy-label="responsible party's legal name">[OWNER INPUT REQUIRED: responsible party]</span></dd>
+          <dt>Trading name</dt>
+          <dd><span data-policy-field="tradingName" data-policy-label="trading name, if different">[OWNER INPUT REQUIRED: trading name]</span></dd>
+          <dt>Physical address</dt>
+          <dd><span data-policy-field="physicalAddress" data-policy-label="physical business address">[OWNER INPUT REQUIRED: physical address]</span></dd>
+          <dt>Information Officer</dt>
+          <dd><span data-policy-field="informationOfficerName" data-policy-label="Information Officer name">[OWNER INPUT REQUIRED: Information Officer]</span></dd>
+          <dt>Privacy contact</dt>
+          <dd><span data-policy-field="informationOfficerEmail" data-policy-label="Information Officer/privacy email">[OWNER INPUT REQUIRED: privacy contact email]</span></dd>
+        </dl>
+      </section>
+
+      <nav class="policy-nav" aria-label="Related policies">
+        <a href="/legal/terms.html">Terms and Conditions</a>
+        <a href="/legal/refunds.html">Refund and Cancellation Policy</a>
+      </nav>
+
+      <section>
+        <h2>1. Purpose and scope</h2>
+        <p>
+          This notice describes personal information that PayChase is designed
+          to process when people register, use business-management features,
+          contact support or make subscription payments. It is prepared with
+          reference to the Protection of Personal Information Act 4 of 2013
+          (POPIA). It is not a certification of POPIA compliance; the responsible
+          party must confirm actual processes, roles and lawful grounds.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Information processed</h2>
+        <p>Depending on account use, information can include:</p>
+        <ul>
+          <li>email address, Firebase account identifier, verification state and authentication/service logs;</li>
+          <li>business profile details such as business name, email and telephone number;</li>
+          <li>client names, company names, email addresses and telephone numbers entered by a customer;</li>
+          <li>invoice descriptions, values, issue and due dates, identifiers and payment status;</li>
+          <li>payment-tracking records and expenses, including dates, values, methods and categories;</li>
+          <li>settings, selected plan, subscription status, expiry, cancellation state and payment references; and</li>
+          <li>information supplied in support requests or generated when the site and its providers operate.</li>
+        </ul>
+        <p>
+          PayChase does not ask customers to enter card security codes or
+          banking passwords. Do not place such credentials in invoices, notes,
+          support messages or other fields. Customers who enter client
+          information remain responsible for giving those people any notice and
+          obtaining any authority required for that use.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Sources and purposes</h2>
+        <p>
+          Information is supplied by the account holder, generated by
+          authentication and app usage, or received from Paystack in connection
+          with a checkout, verified transaction, recurring renewal or
+          cancellation. It is used to authenticate accounts, enforce verified
+          email and subscription access, provide dashboard functions, store
+          customer records, process and reconcile payments, prevent misuse,
+          respond to support requests and meet applicable legal obligations.
+        </p>
+        <p>
+          The lawful grounds and conditions relied upon for each purpose must be
+          confirmed by the responsible party and its legal adviser:
+          <span data-policy-field="lawfulProcessingBases" data-policy-label="lawful grounds/conditions for each processing purpose">[OWNER INPUT REQUIRED: lawful processing grounds]</span>.
+          This placeholder must be completed before publication.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Storage, access and safeguards</h2>
+        <p>
+          The inspected code is designed to store account data under the signed-in
+          Firebase Authentication UID in Cloud Firestore. Client rules in the
+          repository restrict customer access by UID and subscription state;
+          however, deployed Firebase rules and production configuration were not
+          verified. Do not treat this statement as confirmation of production
+          security.
+        </p>
+        <p>
+          PayChase's server-side payment routes use Firebase Admin for trusted
+          transaction and subscription records. Payment attempts, verified
+          billing history and private Paystack subscription credentials are
+          separate from ordinary customer records. The local rules deny browser
+          access to payment attempts, raw billing history and private Paystack
+          subscription credentials. A verified customer can request a limited,
+          server-projected billing-history view; deployed rules and production
+          configuration have not been verified.
+        </p>
+        <p>
+          The responsible party must document the safeguards actually used,
+          access review, backup, incident response and provider oversight.
+          Security incident procedure and contact:
+          <span data-policy-field="securityIncidentProcedure" data-policy-label="security incident and data-breach response procedure">[OWNER INPUT REQUIRED: security incident procedure]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Service providers and international transfers</h2>
+        <p>
+          The code references Firebase Authentication/Cloud Firestore, Firebase
+          Admin, Vercel serverless API routes and Paystack payment APIs. The site
+          stylesheet also references Google Fonts and an Unsplash-hosted
+          background image; a browser may contact those services to load assets.
+          The deployed project, provider accounts, contracts, precise data
+          locations and active tracking configuration have not been independently
+          verified.
+        </p>
+        <p>
+          Confirm actual hosting and processing locations:
+          <span data-policy-field="hostingLocations" data-policy-label="Firebase, Vercel and other provider hosting locations">[OWNER INPUT REQUIRED: hosting locations]</span>.
+          Confirm each cross-border transfer and the safeguards relied on under
+          POPIA:
+          <span data-policy-field="internationalTransfers" data-policy-label="international transfers and safeguards">[OWNER INPUT REQUIRED: international transfers]</span>.
+          Actual recipients and disclosures:
+          <span data-policy-field="thirdPartyDisclosures" data-policy-label="actual service providers and other data recipients">[OWNER INPUT REQUIRED: provider/disclosure list]</span>.
+        </p>
+        <h3>Optional AI assistant</h3>
+        <p>
+          The local project contains an optional server-side PayChase AI integration.
+          Its presence in this code does not establish that it is enabled in a deployed
+          environment. If the responsible party enables it and the customer consents,
+          the customer's question and relevant server-computed financial summaries may be
+          sent to OpenAI. These can include recorded receipts, expenses, invoice balances
+          and up to ten validated invoice display numbers needing attention. Client counts,
+          selected settings, and current subscription status may be included when relevant.
+          Raw invoice/payment/expense rows, client names/contact details, payment references,
+          Firestore document identifiers, subscription billing history, payment attempts,
+          private billing records and provider credentials are not included. Receipt
+          summaries are based on customer-entered records and are not bank-verified.
+          Email-address redaction and sensitive-input checks are not guaranteed to identify
+          every personal or sensitive detail, so customers should avoid including such
+          information.
+        </p>
+        <p>
+          The assistant is read-only and the application does not save chat transcripts
+          to the customer's account. Requests are sent to OpenAI with response storage
+          disabled in the API request; this does not establish provider retention,
+          processing location, training or other data-handling practices. Confirm the
+          provider's applicable terms and settings, retention, subprocessors, processing
+          locations and international-transfer safeguards before enabling the feature:
+          <span data-policy-field="aiProviderProcessingDetails" data-policy-label="verified AI provider processing, retention and locations">[OWNER INPUT REQUIRED: AI provider processing/retention/locations]</span>.
+          Confirm the applicable lawful grounds and customer disclosure:
+          <span data-policy-field="aiLawfulBasisAndDisclosure" data-policy-label="AI processing lawful grounds and approved customer disclosure">[OWNER INPUT REQUIRED: AI lawful grounds and disclosure]</span>.
+        </p>
+        <p>
+          AI processing requires a separate, unchecked-by-default consent recorded by
+          the server. A customer can withdraw consent to stop future requests, but
+          withdrawal cannot reverse processing already performed by a provider. Consent
+          and rate-limit records are stored in the customer's Firestore path; their
+          retention must be confirmed:
+          <span data-policy-field="aiConsentRetention" data-policy-label="AI consent and rate-limit record retention">[OWNER INPUT REQUIRED: AI consent/rate-limit retention]</span>.
+        </p>
+        <p>
+          No analytics, advertising or cookie-consent configuration was verified
+          in this code inspection. The deployed site must be checked for cookies,
+          browser storage, analytics and third-party scripts before this notice is
+          finalised.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Retention, export and account closure</h2>
+        <p>
+          No retention schedule or automatic record-expiry process was found in
+          the inspected project. The responsible party must set periods by
+          record category, explain lawful retention after account closure, and
+          confirm deletion and backup handling:
+          <span data-policy-field="dataRetentionPeriods" data-policy-label="retention periods by data category">[OWNER INPUT REQUIRED: retention schedule]</span>.
+        </p>
+        <p>
+          The current Settings page offers a customer-triggered JSON backup
+          containing business profile, settings, selected plan, public
+          subscription details, billing-payment history, invoices, clients,
+          payment-tracking records and expenses. It is not verified as a
+          complete privacy-access export across every system and excludes
+          server-private payment-provider credentials and mappings. Any
+          additional process for a complete access request must be confirmed:
+          <span data-policy-field="dataExportProcedure" data-policy-label="data export procedure">[OWNER INPUT REQUIRED: data export process]</span>.
+        </p>
+        <p>
+          No self-service account-closure or account-deletion flow was found in
+          the inspected application. The business must establish and test how
+          closure requests, active subscriptions, financial records and
+          deletion exceptions are handled before claiming that account deletion
+          is available:
+          <span data-policy-field="accountClosureProcedure" data-policy-label="account closure and deletion process">[OWNER INPUT REQUIRED: account closure/deletion process]</span>.
+          Do not promise deletion from backups or providers until those processes
+          have been verified.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Data-subject rights and requests</h2>
+        <p>
+          Subject to applicable law and identity verification, individuals may
+          exercise rights available under POPIA, which can include requesting
+          access to or correction/deletion of personal information, objecting to
+          certain processing, and lodging a complaint with the Information
+          Regulator. The responsible party must confirm the applicable rights,
+          lawful exceptions, identity checks and response process.
+        </p>
+        <p>
+          Submit a request to
+          <span data-policy-field="informationOfficerEmail" data-policy-label="Information Officer/privacy request email">[OWNER INPUT REQUIRED: privacy request email]</span>.
+          Request process:
+          <span data-policy-field="privacyRequestProcedure" data-policy-label="privacy request procedure and response channel">[OWNER INPUT REQUIRED: privacy request procedure]</span>.
+          Information Regulator (South Africa):
+          <a href="https://inforegulator.org.za/" rel="noopener noreferrer">inforegulator.org.za</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Children and special information</h2>
+        <p>
+          The intended age range and any handling of children's or special
+          personal information have not been established. The responsible party
+          must confirm whether these data are collected, what conditions apply,
+          and whether any additional safeguards or consent are required:
+          <span data-policy-field="childrenPolicy" data-policy-label="children/special-information position or 'not intentionally collected' after verification">[OWNER INPUT REQUIRED: children and special information policy]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Updates and contact</h2>
+        <p>
+          Material changes to this notice must be dated and communicated using a
+          process confirmed by the responsible party. Contact the Information
+          Officer using the details above. This notice must be reviewed against
+          POPIA and actual provider contracts before publication.
+        </p>
+      </section>
+
+      <section class="policy-card">
+        <h2>Owner configuration</h2>
+        <p>
+          Public owner-supplied details are maintained in
+          <code>public/legal/policy-details.json</code>. Only verified public
+          business information belongs there; never put secrets in that file.
+          Blank fields remain flagged above. Completion does not itself establish
+          compliance.
+        </p>
+      </section>
+
+      <nav class="policy-nav" aria-label="Related policies">
+        <a href="/legal/terms.html">Terms and Conditions</a>
+        <a href="/legal/refunds.html">Refund and Cancellation Policy</a>
+        <a href="/">Return to PayChase</a>
+      </nav>
+    </main>
+
+    <footer class="policy-footer">
+      <span>PayChase · Working policy drafts</span>
+      <a href="/legal/terms.html">Terms and Conditions</a>
+      <a href="/legal/privacy.html">Privacy Policy</a>
+      <a href="/legal/refunds.html">Refund and Cancellation Policy</a>
+    </footer>
+  </body>
+</html>

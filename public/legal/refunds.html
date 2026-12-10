@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Working draft of the PayChase Refund and Cancellation Policy for South African customers.">
+    <title>Refund and Cancellation Policy | PayChase</title>
+    <link rel="stylesheet" href="/legal/legal.css">
+    <script src="/legal/policy-fields.js" defer></script>
+  </head>
+  <body>
+    <header class="policy-header">
+      <a class="brand" href="/">PayChase</a>
+      <p class="policy-kicker">SUBSCRIPTIONS · SOUTH AFRICA</p>
+      <h1>Refund and Cancellation Policy</h1>
+      <p class="policy-meta">Effective date: <span data-policy-field="refundEffectiveDate" data-policy-label="Refund and Cancellation Policy effective date">[OWNER INPUT REQUIRED: Refund Policy effective date]</span></p>
+    </header>
+
+    <main class="policy-main">
+      <aside class="draft-banner" aria-label="Draft notice">
+        <strong>WORKING DRAFT — REFUND DECISIONS ARE NOT CONFIGURED.</strong>
+        Current application behaviour is described below where verified.
+        Eligibility, deadlines and support arrangements require owner input and
+        South African legal review. This page is not a final refund promise.
+        The date shown is approved for intended publication only; it is not
+        effective until final website review and publication approval.
+        <p id="policy-config-status" role="status" aria-live="polite">
+          Loading owner-supplied policy details…
+        </p>
+      </aside>
+
+      <section class="policy-card">
+        <h2>Supplier and contact</h2>
+        <dl class="policy-details">
+          <dt>Supplier</dt>
+          <dd><span data-policy-field="supplierLegalName" data-policy-label="legal supplier name">[OWNER INPUT REQUIRED: supplier]</span></dd>
+          <dt>Support/refund requests</dt>
+          <dd><span data-policy-field="supportEmail" data-policy-label="refund/support email">[OWNER INPUT REQUIRED: refund contact email]</span></dd>
+          <dt>Business address</dt>
+          <dd><span data-policy-field="physicalAddress" data-policy-label="physical business address">[OWNER INPUT REQUIRED: business address]</span></dd>
+        </dl>
+      </section>
+
+      <nav class="policy-nav" aria-label="Related policies">
+        <a href="/legal/terms.html">Terms and Conditions</a>
+        <a href="/legal/privacy.html">Privacy Policy</a>
+      </nav>
+
+      <section>
+        <h2>1. Plans and charges</h2>
+        <p>
+          The pricing page currently displays R299 monthly or R2,990 yearly in
+          ZAR, with the same listed features in both plans. The plan is recurring
+          according to the selected billing interval and configured Paystack
+          plan. The yearly price is currently shown as saving R598 versus twelve
+          monthly payments. Confirmed tax treatment:
+          <span data-policy-field="taxTreatment" data-policy-label="whether prices include applicable taxes">[OWNER INPUT REQUIRED: tax treatment]</span>.
+        </p>
+        <p>
+          Choosing a plan alone does not charge a customer or activate access.
+          Checkout is initialized by PayChase's server and payment is verified
+          with Paystack before an entitlement is activated. A checkout redirect
+          or screenshot alone is not proof of payment.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. How to cancel recurring billing</h2>
+        <ol>
+          <li>Sign in using the account that owns the subscription and open the Subscription page.</li>
+          <li>Select <em>Cancel recurring billing</em> and wait for the in-app confirmation.</li>
+          <li>Keep the confirmation and contact support if it does not appear.</li>
+        </ol>
+        <p>
+          The current implementation sends an authenticated cancellation request
+          to the server, which asks Paystack to disable the subscription. After a
+          successful provider response, the app records cancellation as pending
+          at period end and keeps dashboard access only until the verified
+          subscription expiry. This does not imply a refund for the unused
+          portion of a period.
+        </p>
+        <p>
+          Customer cancellation cut-off, when a request prevents the next
+          renewal, and provider-effective timing:
+          <span data-policy-field="cancellationCutoff" data-policy-label="cancellation cut-off and timing relative to renewal">[OWNER INPUT REQUIRED: cancellation cut-off]</span>.
+          If you cannot access your account, use
+          <span data-policy-field="supportEmail" data-policy-label="support email for cancellation requests">[OWNER INPUT REQUIRED: support email]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Refund eligibility</h2>
+        <p>
+          No universal refund entitlement or no-refund rule is declared in this
+          working draft. A refund request will be assessed against the final
+          owner-approved policy, the facts of the transaction and rights that
+          apply under law. The business owner must decide and publish the
+          commercial eligibility criteria before accepting real subscriptions:
+          <span data-policy-field="refundEligibilityAndProcess" data-policy-label="refund eligibility criteria and decision process">[OWNER INPUT REQUIRED: refund eligibility and process]</span>.
+        </p>
+        <p>
+          Nothing in this policy limits non-excludable rights under the Consumer
+          Protection Act 68 of 2008, the Electronic Communications and
+          Transactions Act 25 of 2002 or other applicable law. A qualified
+          South African legal professional must confirm how statutory
+          cancellation and refund rights apply to this online subscription.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. How to request a refund</h2>
+        <p>
+          Contact
+          <span data-policy-field="supportEmail" data-policy-label="refund request email">[OWNER INPUT REQUIRED: refund request email]</span>
+          from the email associated with your account. Include the PayChase
+          account email, payment reference, payment date and a short explanation
+          of the request. Do not send card numbers, PINs, security codes or
+          banking passwords. The supplier will need to confirm the evidence it
+          uses and its response procedure:
+          <span data-policy-field="refundReviewProcedure" data-policy-label="refund review and response procedure">[OWNER INPUT REQUIRED: refund review procedure]</span>.
+        </p>
+        <p>
+          If a refund is approved, it will be submitted through the payment
+          provider where possible. The provider and card/bank issuer control
+          processing time; the business must state a timeframe only after
+          confirming it can be met:
+          <span data-policy-field="refundProcessingTime" data-policy-label="refund processing and communication timeframe">[OWNER INPUT REQUIRED: refund processing time]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Failed renewals, reversals and disputes</h2>
+        <p>
+          The current backend records failed renewals as past due. It does not
+          extend an entitlement beyond its verified expiry; access is denied
+          after expiry. Provider retry schedules, grace periods, reminders,
+          chargebacks and reversal handling depend on configuration that has not
+          been verified. The actual customer-facing procedure must be supplied:
+          <span data-policy-field="failedPaymentPolicy" data-policy-label="failed renewal, retry, notice, grace, chargeback, and reversal procedure">[OWNER INPUT REQUIRED: failed-payment and dispute procedure]</span>.
+        </p>
+        <p>
+          If a payment appears twice or a successful payment has not unlocked
+          the account, do not immediately pay again. Use the in-app verification
+          retry if shown, then contact support with the reference:
+          <span data-policy-field="supportEmail" data-policy-label="billing support email">[OWNER INPUT REQUIRED: billing support email]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Changes to this policy</h2>
+        <p>
+          The owner must date the final policy and decide how material changes
+          will be communicated before they take effect. This draft must be
+          checked against the live Paystack plan, cancellation configuration and
+          customer-support process before publication.
+        </p>
+      </section>
+
+      <section class="policy-card">
+        <h2>Owner configuration</h2>
+        <p>
+          Public owner-supplied details are maintained in
+          <code>public/legal/policy-details.json</code>. Only verified public
+          business information belongs there; never put secrets in that file.
+          Blank fields remain flagged above. Complete the refund and cancellation
+          decisions and obtain legal review before enabling real payments.
+        </p>
+      </section>
+
+      <nav class="policy-nav" aria-label="Related policies">
+        <a href="/legal/terms.html">Terms and Conditions</a>
+        <a href="/legal/privacy.html">Privacy Policy</a>
+        <a href="/">Return to PayChase</a>
+      </nav>
+    </main>
+
+    <footer class="policy-footer">
+      <span>PayChase · Working policy drafts</span>
+      <a href="/legal/terms.html">Terms and Conditions</a>
+      <a href="/legal/privacy.html">Privacy Policy</a>
+      <a href="/legal/refunds.html">Refund and Cancellation Policy</a>
+    </footer>
+  </body>
+</html>
